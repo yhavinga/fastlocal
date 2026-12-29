@@ -1,0 +1,100 @@
+{
+  "model": "gemma-4-31B-it",
+  "engine": "vllm",
+  "suite": {
+    "1. Prose (temp=0.7)": {
+      "ptok": 41,
+      "ctok": 512,
+      "ttft_ms": 30.867382999986148,
+      "pf_tps": 1328.262911048157,
+      "dec_tps": 67.27839018495754,
+      "wall_tps": 67.13720433711569,
+      "tok_per_step": 1.0,
+      "acc_rate": 0.0,
+      "snippet": "Elias lived in the company of salt and silence"
+    },
+    "2. Prose (greedy)": {
+      "ptok": 38,
+      "ctok": 512,
+      "ttft_ms": 29.21252900023319,
+      "pf_tps": 1300.8117167704536,
+      "dec_tps": 68.14836132819478,
+      "wall_tps": 68.01674017062363,
+      "tok_per_step": 1.0,
+      "acc_rate": 0.0,
+      "snippet": "The transformation begins not with a crash, but with"
+    },
+    "3. Prose NL (greedy)": {
+      "ptok": 59,
+      "ctok": 512,
+      "ttft_ms": 33.98317800019868,
+      "pf_tps": 1736.1531049172347,
+      "dec_tps": 68.04497780969892,
+      "wall_tps": 67.87100737145536,
+      "tok_per_step": 1.0,
+      "acc_rate": 0.0,
+      "snippet": "De Waddenzee is een van de meest dynam"
+    },
+    "4. Code gen (Python)": {
+      "ptok": 38,
+      "ctok": 512,
+      "ttft_ms": 29.08468699979494,
+      "pf_tps": 1306.5294462432385,
+      "dec_tps": 68.07121393052887,
+      "wall_tps": 67.94119280629229,
+      "tok_per_step": 1.0,
+      "acc_rate": 0.0,
+      "snippet": "To implement an LRU (Least Recently Used)"
+    },
+    "5. Math (thinking ON)": {
+      "ptok": 45,
+      "ctok": 512,
+      "ttft_ms": 73.74758300011308,
+      "pf_tps": 610.189489192222,
+      "dec_tps": 67.5864951106537,
+      "wall_tps": 67.06460403921483,
+      "tok_per_step": 1.0,
+      "acc_rate": 0.0,
+      "snippet": "*   Part 1: Prove that there are infinitely many"
+    },
+    "6. Code edit (prompt quote)": {
+      "ptok": 2048,
+      "ctok": 1024,
+      "ttft_ms": 809.5337380000274,
+      "pf_tps": 2529.8513253562887,
+      "dec_tps": 64.57035054716388,
+      "wall_tps": 61.491461238494935,
+      "tok_per_step": 1.0,
+      "acc_rate": 0.0,
+      "snippet": "```python def compute_metric_0("
+    }
+  },
+  "canonical_greedy": {
+    "Canonical Narrative": {
+      "mean_decode_tps": 67.09407083752703,
+      "cv_pct": 0.04062207068158683,
+      "mean_wall_tps": 67.02867382072209,
+      "mean_tok_per_step": 1.0
+    },
+    "Canonical Code (Quicksort)": {
+      "mean_decode_tps": 67.30232227101303,
+      "cv_pct": 0.026653926749005755,
+      "mean_wall_tps": 67.21685765191927,
+      "mean_tok_per_step": 1.0
+    }
+  },
+  "canonical_sampled": {
+    "Canonical Narrative": {
+      "mean_decode_tps": 66.0905450219054,
+      "cv_pct": 0.10949138412357814,
+      "mean_wall_tps": 66.0269083983184,
+      "mean_tok_per_step": 1.0
+    },
+    "Canonical Code (Quicksort)": {
+      "mean_decode_tps": 66.43629838553791,
+      "cv_pct": 0.15406542777919938,
+      "mean_wall_tps": 66.35586738922586,
+      "mean_tok_per_step": 1.0
+    }
+  }
+}

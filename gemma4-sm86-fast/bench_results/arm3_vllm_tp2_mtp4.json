@@ -1,0 +1,100 @@
+{
+  "model": "gemma-4-31B-it",
+  "engine": "vllm",
+  "suite": {
+    "1. Prose (temp=0.7)": {
+      "ptok": 41,
+      "ctok": 512,
+      "ttft_ms": 31.19597500017335,
+      "pf_tps": 1314.2721136227406,
+      "dec_tps": 132.2487009866772,
+      "wall_tps": 131.44625569727484,
+      "tok_per_step": 2.4545454545454546,
+      "acc_rate": 36.36363636363637,
+      "snippet": "Elias lived in the hollow of a salt-crusted silence, perched"
+    },
+    "2. Prose (greedy)": {
+      "ptok": 38,
+      "ctok": 512,
+      "ttft_ms": 31.131150999954116,
+      "pf_tps": 1220.6423077661345,
+      "dec_tps": 123.36830285133348,
+      "wall_tps": 122.68762680230256,
+      "tok_per_step": 2.2755555555555556,
+      "acc_rate": 31.88888888888889,
+      "snippet": "The transformation begins not with a crash, but with a slow,"
+    },
+    "3. Prose NL (greedy)": {
+      "ptok": 59,
+      "ctok": 512,
+      "ttft_ms": 34.20033400016109,
+      "pf_tps": 1725.1293510678022,
+      "dec_tps": 126.62608889952251,
+      "wall_tps": 125.80768666914469,
+      "tok_per_step": 2.3378995433789953,
+      "acc_rate": 33.44748858447489,
+      "snippet": "De Waddenzee is een van de meest dynamische natuurgebieden t"
+    },
+    "4. Code gen (Python)": {
+      "ptok": 38,
+      "ctok": 512,
+      "ttft_ms": 29.639798000062,
+      "pf_tps": 1282.0600194346976,
+      "dec_tps": 215.21763063301034,
+      "wall_tps": 212.98008881760867,
+      "tok_per_step": 3.9612403100775193,
+      "acc_rate": 74.03100775193798,
+      "snippet": "To implement an LRU (Least Recently Used) cache with TTL (Ti"
+    },
+    "5. Math (thinking ON)": {
+      "ptok": 45,
+      "ctok": 512,
+      "ttft_ms": 49.5064070000808,
+      "pf_tps": 908.9732567327408,
+      "dec_tps": 228.06297979988187,
+      "wall_tps": 223.5695040646988,
+      "tok_per_step": 4.213114754098361,
+      "acc_rate": 80.32786885245902,
+      "snippet": "*   Part 1: Prove there are infinitely many primes $p \\equiv"
+    },
+    "6. Code edit (prompt quote)": {
+      "ptok": 2048,
+      "ctok": 1024,
+      "ttft_ms": 812.4264180000864,
+      "pf_tps": 2520.8436784237883,
+      "dec_tps": 255.78468613000217,
+      "wall_tps": 212.8064604041357,
+      "tok_per_step": 5.0,
+      "acc_rate": 100.0,
+      "snippet": "```python def compute_metric_0(values: list[float], weight: "
+    }
+  },
+  "canonical_greedy": {
+    "Canonical Narrative": {
+      "mean_decode_tps": 164.82497982565923,
+      "cv_pct": 0.03481655037633619,
+      "mean_wall_tps": 164.16532503211434,
+      "mean_tok_per_step": 3.08125
+    },
+    "Canonical Code (Quicksort)": {
+      "mean_decode_tps": 212.9598725112048,
+      "cv_pct": 0.024859174888667013,
+      "mean_wall_tps": 211.55878200411354,
+      "mean_tok_per_step": 3.9752475247524752
+    }
+  },
+  "canonical_sampled": {
+    "Canonical Narrative": {
+      "mean_decode_tps": 154.33321887183297,
+      "cv_pct": 0.5420797802963088,
+      "mean_wall_tps": 153.76922543313867,
+      "mean_tok_per_step": 2.902536878290762
+    },
+    "Canonical Code (Quicksort)": {
+      "mean_decode_tps": 202.99663568906118,
+      "cv_pct": 6.770808079420824,
+      "mean_wall_tps": 201.67813600804936,
+      "mean_tok_per_step": 3.8097296323810808
+    }
+  }
+}

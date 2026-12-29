@@ -1,0 +1,124 @@
+{
+  "model": "gemma-4-31B-it",
+  "engine": "vllm",
+  "suite": {
+    "1. Prose (temp=0.7)": {
+      "ptok": 41,
+      "ctok": 512,
+      "ttft_ms": 42.506269000114116,
+      "pf_tps": 964.5636035449248,
+      "dec_tps": 140.42357860696123,
+      "wall_tps": 139.07388760445488,
+      "tok_per_step": 2.354838709677419,
+      "acc_rate": 33.14543404735062,
+      "snippet": "Elias lived in the hollow of a salt-crusted silence, perched"
+    },
+    "2. Prose (greedy)": {
+      "ptok": 38,
+      "ctok": 512,
+      "ttft_ms": 29.24544600000445,
+      "pf_tps": 1299.347597571062,
+      "dec_tps": 118.76390921186336,
+      "wall_tps": 118.1929579310618,
+      "tok_per_step": 1.9578544061302683,
+      "acc_rate": 35.56187766714082,
+      "snippet": "The transformation begins not with a crash, but with a slow,"
+    },
+    "3. Prose NL (greedy)": {
+      "ptok": 59,
+      "ctok": 512,
+      "ttft_ms": 34.6952169998076,
+      "pf_tps": 1700.5225821278818,
+      "dec_tps": 74.00842833530024,
+      "wall_tps": 73.78250709391548,
+      "tok_per_step": 1.2137767220902613,
+      "acc_rate": 13.157894736842104,
+      "snippet": "De Waddenzee is een van de meest dynamische natuurgebieden"
+    },
+    "4. Code gen (Python)": {
+      "ptok": 38,
+      "ctok": 512,
+      "ttft_ms": 29.85063000005539,
+      "pf_tps": 1273.0049583519506,
+      "dec_tps": 279.90194858370705,
+      "wall_tps": 275.93790148818243,
+      "tok_per_step": 5.029411764705882,
+      "acc_rate": 51.37500000000001,
+      "snippet": "To implement an LRU (Least Recently Used) cache with TTL (Ti"
+    },
+    "5. Math (thinking ON)": {
+      "ptok": 45,
+      "ctok": 512,
+      "ttft_ms": 48.074036999878444,
+      "pf_tps": 936.0561918299848,
+      "dec_tps": 295.13862318634636,
+      "wall_tps": 287.72711818051306,
+      "tok_per_step": 5.322916666666667,
+      "acc_rate": 50.733496332518335,
+      "snippet": "*   Part 1: Prove that there are infinitely many primes $p \\"
+    },
+    "6. Code edit (prompt quote)": {
+      "ptok": 2048,
+      "ctok": 1024,
+      "ttft_ms": 807.1279480000157,
+      "pf_tps": 2537.3920021909094,
+      "dec_tps": 496.3252871412444,
+      "wall_tps": 357.0088538097793,
+      "tok_per_step": 17.3,
+      "acc_rate": 81.22923588039868,
+      "snippet": "```python def compute_metric_0(values: list[float], weight: "
+    },
+    "7a. 75K cold prefill+decode": {
+      "ptok": 76915,
+      "ctok": 256,
+      "ttft_ms": 75221.4139040002,
+      "pf_tps": 1022.514680436095,
+      "dec_tps": 86.92997446623123,
+      "wall_tps": 3.2755501778876934,
+      "tok_per_step": 3.269230769230769,
+      "acc_rate": 31.83453237410072,
+      "snippet": "The SPECIAL_CODE is: **ALPHA-7391-ZETA**  **Log Format Summa",
+      "needle_ok": true
+    },
+    "7b. 75K WARM prefix cache": {
+      "ptok": 76909,
+      "ctok": 256,
+      "ttft_ms": 269.4231689993103,
+      "pf_tps": 285458.00379995117,
+      "dec_tps": 73.21904568855113,
+      "wall_tps": 68.2280300793435,
+      "tok_per_step": 4.654545454545454,
+      "acc_rate": 41.358024691358025,
+      "snippet": "The SPECIAL_CODE is: **ALPHA-7391-ZETA**  Below is a Python ",
+      "needle_ok": true
+    }
+  },
+  "canonical_greedy": {
+    "Canonical Narrative": {
+      "mean_decode_tps": 180.846971588666,
+      "cv_pct": 0.023551332689957974,
+      "mean_wall_tps": 180.05080014363577,
+      "mean_tok_per_step": 3.0934579439252334
+    },
+    "Canonical Code (Quicksort)": {
+      "mean_decode_tps": 313.2938944365678,
+      "cv_pct": 0.0188551041866634,
+      "mean_wall_tps": 310.069575030678,
+      "mean_tok_per_step": 5.948148148148148
+    }
+  },
+  "canonical_sampled": {
+    "Canonical Narrative": {
+      "mean_decode_tps": 164.41589278560178,
+      "cv_pct": 2.152029466205264,
+      "mean_wall_tps": 163.787881979869,
+      "mean_tok_per_step": 2.829256391570401
+    },
+    "Canonical Code (Quicksort)": {
+      "mean_decode_tps": 274.60133849158746,
+      "cv_pct": 3.500185766024121,
+      "mean_wall_tps": 272.1908635849944,
+      "mean_tok_per_step": 5.208676055173529
+    }
+  }
+}
