@@ -5,6 +5,8 @@
 **Hardware:** 2× NVIDIA RTX 3090 (48 GB GDDR6X totaal, Ampere `sm_86`, fysieke NVLink `NV4` bridge ~112 GB/s bidirectioneel, `gpu_unlock.ko` actief voor >200 TFLOPS FP16-accumulate Tensor Cores, powercap `280 W`/kaart), Intel i5-9500 (6c), 31 GiB RAM, 1 TB NVMe.  
 **Doel (`/goal`):** Snelst mogelijke single-user (`N=1`) inference voor `gemma-4-31b-it` op `z390` (`>= 150 tokens/s`), inclusief drafters, `TP=2`, CUDA Graphs en eigen custom SM86 CUDA/Triton-kernels — live opgeleverd op `:8030` (gekoppeld aan LiteLLM `:4001`).
 
+![Gemma 4 31B IT Single-User Decode Speed Across All Tested Rigs](./gemma4-31b-benchmarks.png)
+
 ---
 
 ## 1. Samenvatting & Kernantwoorden

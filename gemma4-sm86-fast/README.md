@@ -16,6 +16,8 @@ Supports both **`DFlash2-b16`** (`Ashlyn4202025/gemma-4-31B-it-speculator.dflash
 
 > **Hardware transparency note:** Rig runs `2× RTX 3090` with a physical 4-slot NVLink (`NV4`) bridge at `280 W`/card and `gpu_unlock.ko` loaded (unlocking full FP16-accumulate Tensor Core rate on GA102). Single-stream `N=1` decode is memory-bandwidth-bound on GDDR6X (`9501 MHz` `P2`), while long-context prefill benefits from both NVLink and unlocked Tensor Cores.
 
+![Gemma 4 31B IT Single-User Decode Speed Across All Tested Rigs](./gemma4-31b-benchmarks.png)
+
 ---
 
 ## Custom SM86 Kernel Suite (`custom_kernels/`)
